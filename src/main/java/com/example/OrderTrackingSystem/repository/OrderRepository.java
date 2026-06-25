@@ -1,29 +1,21 @@
 package com.example.OrderTrackingSystem.repository;
 
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
-
-import com.example.OrderTrackingSystem.entity.Orders;
+import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.List;
-import java.time.*;
+import com.example.OrderTrackingSystem.entity.Orders;
 
+public interface OrderRepository extends JpaRepository<Orders, Integer> {
 
+    // Get orders by customer id
+    List<Orders> findByCustomerCustomerId(int customerId);
 
-public interface OrderRepository extends JpaRepository<Orders,Integer>
-{
+    // Get orders after a given date
+    List<Orders> findByOrderDateAfter(LocalDate orderDate);
 
-   @Query("select o from Orders o where o.customer.customerId=:customerId")
-   List<Orders> getOrdersByCustomerId(@Param("customerId")int customerId);
+    // Get orders by status
+    List<Orders> findByStatus(char status);
 
-   @Query("select o from Orders o where o.orderDate>:orderDate")
-   List<Orders> getOrdersAfterDate(@Param("orderDate") LocalDate orderDate);
-
-   @Query("select o from Orders o where o.status=:status")
-    List<Orders> getOrderByStatus(@Param("status") char status);
-
-
-    
 }

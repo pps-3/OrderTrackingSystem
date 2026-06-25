@@ -4,6 +4,8 @@ package com.example.OrderTrackingSystem.entity;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -34,6 +36,7 @@ public class Orders {
     private Customer customer;
 
     @OneToMany(mappedBy = "order")
+    @JsonIgnore
     private List<OrderItems> orderItems;
     
 }

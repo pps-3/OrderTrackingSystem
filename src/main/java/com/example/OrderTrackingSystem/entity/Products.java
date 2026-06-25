@@ -3,6 +3,8 @@ package com.example.OrderTrackingSystem.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,6 +22,7 @@ public class Products {
     private int productId;
 
     @OneToMany(mappedBy="product")
+    @JsonIgnore
     private List<OrderItems> orderItems=new ArrayList<>();
 
     private String description;

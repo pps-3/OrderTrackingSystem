@@ -1,7 +1,9 @@
 package com.example.OrderTrackingSystem.dto;
 
+import java.time.LocalDate;
 import java.util.List;
-import java.time.*;
+
+import com.example.OrderTrackingSystem.entity.OrderItems;
 
 import lombok.Data;
 
@@ -17,7 +19,7 @@ public class OrderDetailDTO {
     private LocalDate deliveryDate;
     private String customerName;
    
-    private List<OrderItemDetailDTO> items;
+    private List<OrderItems> items;
 
 
 }

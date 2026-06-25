@@ -2,23 +2,25 @@ package com.example.OrderTrackingSystem.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.OrderTrackingSystem.dto.CustomerDTO;
-import com.example.OrderTrackingSystem.service.OrderTrackingService;
+import com.example.OrderTrackingSystem.entity.Customer;
+import com.example.OrderTrackingSystem.service.CustomerService;
 
 @RestController
 @RequestMapping("/api/customers")
 public class CustomerController {
 
-    @Autowired
-    private OrderTrackingService service;
+    private final CustomerService customerService;
+
+    public CustomerController(CustomerService customerService) {
+        this.customerService = customerService;
+    }
 
     @GetMapping
-    public List<CustomerDTO> getAllCustomers() {
-        return service.getAllCustomers();
+    public List<Customer> getAllCustomers() {
+        return customerService.getAllCustomers();
     }
 }
